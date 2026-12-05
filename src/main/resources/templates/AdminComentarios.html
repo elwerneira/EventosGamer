@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Moderación de comentarios')}"><title>Moderación de comentarios · GREEGAME</title></head>
+<body>
+<header th:replace="~{fragments :: nav}"></header>
+<main id="contenido" class="content-page">
+<h1>Moderación de comentarios</h1>
+<p>Revisa el contexto y aplica las mismas reglas a todos. Oculta amenazas, acoso, discriminación o contenido ilegal; una opinión negativa respetuosa puede publicarse. Registra un motivo concreto. No se eliminan los comentarios.</p>
+<p class="message error" role="alert" th:if="${error}" th:text="${error}"></p>
+<p class="message" role="status" th:if="${message}" th:text="${message}"></p>
+<form method="get" th:action="@{/admin/comentarios}" class="stack">
+<label for="status">Estado</label><select id="status" name="status">
+<option value="PENDING" th:selected="${status.name() == 'PENDING'}">Pendientes</option>
+<option value="APPROVED" th:selected="${status.name() == 'APPROVED'}">Aprobados y anteriores</option>
+<option value="HIDDEN" th:selected="${status.name() == 'HIDDEN'}">Ocultos</option>
+</select><button type="submit" class="button">Filtrar</button></form>
+<p class="muted" th:if="${#lists.isEmpty(comments)}">No hay comentarios en esta página.</p>
+<article class="panel comment section" th:each="comment : ${comments}">
+<h2 th:text="'Evento ' + ${comment.eventId}">Evento</h2>
+<p th:text="${comment.author}"></p><time th:datetime="${comment.createdAt}" th:text="${#temporals.format(comment.createdAt, 'dd/MM/yyyy HH:mm')}"></time>
+<p class="description" th:text="${comment.body}"></p>
+<p th:text="'Estado: ' + ${comment.status}"></p>
+<p th:if="${comment.reviewedAt != null}" th:text="'Última revisión: ' + ${comment.reviewedBy} + ' · ' + ${comment.reason}"></p>
+<form th:action="@{/admin/comentarios/{id}(id=${comment.id})}" method="post" class="stack">
+<label th:for="'decision-' + ${comment.id}">Decisión</label>
+<select th:id="'decision-' + ${comment.id}" name="decision" required><option value="">Selecciona</option><option value="APPROVED">Aprobar publicación</option><option value="HIDDEN">Ocultar publicación</option></select>
+<label th:for="'reason-' + ${comment.id}">Motivo de la decisión</label>
+<input th:id="'reason-' + ${comment.id}" name="reason" required maxlength="240">
+<button type="submit" class="button">Guardar revisión</button></form>
+</article>
+<nav class="actions" aria-label="Páginas de comentarios"><a th:if="${page > 0}" th:href="@{/admin/comentarios(status=${status},page=${page - 1})}">Anterior</a><a th:if="${#lists.size(comments) == 20}" th:href="@{/admin/comentarios(status=${status},page=${page + 1})}">Siguiente</a></nav>
+</main><footer th:replace="~{fragments :: footer}"></footer>
+</body></html>

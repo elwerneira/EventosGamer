@@ -18,7 +18,7 @@ import org.springframework.validation.BeanPropertyBindingResult;
 class EventCommunityServiceTest {
 @Test void invalidPublicOriginCannotGenerateShareLinks() {
  assertThatThrownBy(()->new EventCommunityService(mock(EventRepository.class),mock(EventOwnershipRepository.class),
- mock(EventOwnershipService.class),mock(EventCommentRepository.class),mock(EventRatingRepository.class),
+ mock(EventOwnershipService.class),mock(EventCommentRepository.class),mock(CommentModerationRepository.class),mock(EventRatingRepository.class),
  mock(EventMediaRepository.class),mock(EventShareRepository.class),mock(AccountRepository.class),"https://user:secret@example.test"))
  .isInstanceOf(IllegalArgumentException.class);
 }

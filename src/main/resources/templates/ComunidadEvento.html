@@ -36,8 +36,8 @@
             <form th:action="@{/eventos/{id}/valoracion(id=${community.event.id})}" method="post" class="stack"><label for="score">Tu valoración</label><select id="score" name="score" required><option value="">Selecciona</option><option th:each="value : ${#numbers.sequence(1,5)}" th:value="${value}" th:text="${value} + ' de 5'" th:selected="${community.myRating == value}"></option></select><button class="button" type="submit">Guardar valoración</button></form>
             <p class="hint">Puedes actualizar tu valoración; cuenta una sola vez por evento.</p>
         </section>
-        <section class="panel" aria-labelledby="comment-title"><h2 id="comment-title">Deja tu comentario</h2>
-            <form th:action="@{/eventos/{id}/comentarios(id=${community.event.id})}" method="post" class="stack"><label for="body">Comentario</label><textarea id="body" name="body" rows="4" required maxlength="500"></textarea><button class="button" type="submit">Publicar comentario</button></form>
+        <section class="panel" aria-labelledby="comment-title"><h2 id="comment-title">Deja tu comentario</h2><p class="hint">Los comentarios nuevos requieren revisión antes de publicarse. Evita amenazas, acoso, discriminación y contenido ilegal.</p>
+            <form th:action="@{/eventos/{id}/comentarios(id=${community.event.id})}" method="post" class="stack"><label for="body">Comentario</label><textarea id="body" name="body" rows="4" required maxlength="500"></textarea><button class="button" type="submit">Enviar a revisión</button></form>
         </section>
     </div>
     <section class="section" aria-labelledby="comments-title"><h2 id="comments-title">Conversación del evento</h2>

@@ -103,3 +103,15 @@ CREATE TABLE IF NOT EXISTS event_shares (
     shared_at TIMESTAMP NOT NULL,
     FOREIGN KEY (event_id) REFERENCES events(id)
 );
+
+
+CREATE TABLE IF NOT EXISTS comment_moderation (
+    comment_id VARCHAR(36) PRIMARY KEY,
+    status VARCHAR(10) NOT NULL,
+    reason VARCHAR(240) NOT NULL DEFAULT '',
+    reviewed_by VARCHAR(254),
+    reviewed_at TIMESTAMP NULL,
+    CHECK (status IN ('PENDING', 'APPROVED', 'HIDDEN')),
+    FOREIGN KEY (comment_id) REFERENCES event_comments(id),
+    FOREIGN KEY (reviewed_by) REFERENCES accounts(email)
+);

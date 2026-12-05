@@ -43,7 +43,10 @@ public class EventCommunityController {
     String comment(@PathVariable long id, @Valid @ModelAttribute EventCommunityService.CommentForm form,
             BindingResult errors, Authentication authentication, RedirectAttributes flash) {
         if (errors.hasErrors()) flash.addFlashAttribute("error", "Escribe un comentario de 1 a 500 caracteres.");
-        else community.comment(id, authentication.getName(), form);
+        else {
+            community.comment(id, authentication.getName(), form);
+            flash.addFlashAttribute("message", "Comentario enviado. Se publicará después de la revisión del administrador.");
+        }
         return redirect(id);
     }
 

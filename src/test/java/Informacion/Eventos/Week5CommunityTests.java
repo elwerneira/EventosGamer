@@ -126,6 +126,13 @@ class Week5CommunityTests {
                 .contentType("application/json").content("{\"body\":\"<script>alert(1)</script>\"}"))
             .andExpect(status().isCreated());
         assertThat(comments.countByEventId(1)).isEqualTo(before + 1);
+        mvc.perform(get("/api/eventos/1/comunidad").header("Authorization", bearer(3)))
+            .andExpect(jsonPath("$.comments").isEmpty()).andExpect(jsonPath("$.commentCount").value(before));
+        String commentId = comments.findTop50ByEventIdOrderByCreatedAtDesc(1).get(0).id;
+        mvc.perform(put("/api/admin/comentarios/" + commentId).with(csrf().asHeader())
+                .header("Authorization", bearer(1)).contentType("application/json")
+                .content("{\"decision\":\"APPROVED\",\"reason\":\"Texto de prueba escapado\"}"))
+            .andExpect(status().isOk());
         String json = mvc.perform(get("/api/eventos/1/comunidad").header("Authorization", bearer(3)))
             .andExpect(status().isOk()).andExpect(jsonPath("$.comments[0].author").value(accounts.profile("player2@eventos.test").displayName()))
             .andReturn().getResponse().getContentAsString();

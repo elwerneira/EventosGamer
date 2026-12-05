@@ -27,6 +27,7 @@ public class EventCommunityService {
     private final EventOwnershipRepository owners;
     private final EventOwnershipService ownership;
     private final EventCommentRepository comments;
+    private final CommentModerationRepository moderation;
     private final EventRatingRepository ratings;
     private final EventMediaRepository media;
     private final EventShareRepository shares;
@@ -34,11 +35,11 @@ public class EventCommunityService {
     private final String publicBase;
 
     public EventCommunityService(EventRepository events, EventOwnershipRepository owners,
-            EventOwnershipService ownership, EventCommentRepository comments, EventRatingRepository ratings,
+            EventOwnershipService ownership, EventCommentRepository comments, CommentModerationRepository moderation, EventRatingRepository ratings,
             EventMediaRepository media, EventShareRepository shares, AccountRepository accounts,
             @Value("${eventos.public-base-url:http://localhost:8080}") String publicBase) {
         this.events = events; this.owners = owners; this.ownership = ownership; this.comments = comments;
-        this.ratings = ratings; this.media = media; this.shares = shares; this.accounts = accounts;
+        this.moderation = moderation; this.ratings = ratings; this.media = media; this.shares = shares; this.accounts = accounts;
         var base = URI.create(publicBase);
         if (!("http".equals(base.getScheme()) || "https".equals(base.getScheme())) || base.getHost() == null
                 || base.getUserInfo() != null || base.getQuery() != null || base.getFragment() != null
@@ -53,12 +54,12 @@ public class EventCommunityService {
         Event event = requireEvent(eventId);
         boolean canManage = ownership.isOwner(eventId, email);
         Double average = ratings.average(eventId);
-        var recent = comments.findTop50ByEventIdOrderByCreatedAtDesc(eventId).stream()
+        var recent = comments.findVisible(eventId, CommentModeration.Status.APPROVED, org.springframework.data.domain.PageRequest.of(0, 50)).stream()
             .map(comment -> new CommentView(comment.id,
                 accounts.findById(comment.authorEmail).map(account -> account.displayName).orElse("Jugador"),
                 comment.body, comment.createdAt)).toList();
         return new Community(event.summary(), canManage, media.findByEventIdOrderByCreatedAtDesc(eventId),
-            recent, comments.countByEventId(eventId), average == null ? 0 : average, ratings.countByEventId(eventId),
+            recent, comments.countVisible(eventId, CommentModeration.Status.APPROVED), average == null ? 0 : average, ratings.countByEventId(eventId),
             ratings.findByEventIdAndAuthorEmail(eventId, email).map(rating -> rating.score).orElse(null),
             shares.existsById(eventId), canManage ? links(event) : Map.of());
     }
@@ -70,6 +71,7 @@ public class EventCommunityService {
         comment.id = UUID.randomUUID().toString(); comment.eventId = eventId; comment.authorEmail = email;
         comment.body = form.body().trim(); comment.createdAt = LocalDateTime.now();
         comments.saveAndFlush(comment);
+        moderation.saveAndFlush(new CommentModeration(comment.id));
     }
 
     @Transactional

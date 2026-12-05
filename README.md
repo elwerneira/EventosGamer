@@ -160,7 +160,7 @@ Parámetros de búsqueda: `name`, `videoGame`, `category`, `country`, `location`
 
 El login devuelve `accessToken`, `tokenType` y `expiresIn` (900 segundos). Las tres cuentas de demostración existentes pueden autenticarse usando su contraseña. La API consulta las cuentas y eventos mediante JPA. Valida firma HS256, emisor, vencimiento y existencia de la cuenta; consulta los permisos actuales de la cuenta al recibir cada token. Los roles se guardan en `account_roles`: player1 es ADMIN y muestra «Administrador · GREEGAME» en su perfil; player2 y player3 son USER.
 
-La API `/api/**` usa autenticación Bearer sin sesión y no usa CSRF.
+La API `/api/**` usa autenticación Bearer sin sesión y mantiene CSRF activo mediante cookie y token para las operaciones que modifican datos, incluido el login.
 Ejemplo en PowerShell, después de iniciar la aplicación:
 
 ```powershell
@@ -204,3 +204,13 @@ Ejecutar desde la raíz:
 La preparación de Semana 6 pasó 127 pruebas con H2 y 127 con MySQL en una base separada. JaCoCo registró 98,10 % de líneas, 86,18 % de ramas y 94,54 % combinada. Los controladores del frontend alcanzaron 95,54 % de líneas. Esto mide Java; no significa cobertura de HTML o CSS. Las vistas se comprueban mediante peticiones MockMvc con renderizado Thymeleaf, validación, CSRF, roles y escape de texto. El reporte local está en `target/site/jacoco/index.html` y los resultados en `target/surefire-reports`.
 
 La verificación MySQL crea datos de prueba: usar siempre una base nueva y separada de la habitual. No ejecutar las pruebas automatizadas contra cuentas o eventos personales. La entrega conserva el caso gamer y no incorpora `/recetas`.
+
+
+## Semana 7 — moderación y cobertura
+
+- Los comentarios nuevos quedan PENDING hasta la revisión de ADMIN. Los anteriores sin registro de moderación conservan su visibilidad y pueden revisarse desde el filtro APPROVED.
+- Web privada: `/admin/comentarios`; API privada: GET `/api/admin/comentarios?status=PENDING&page=0` y PUT `/api/admin/comentarios/{id}`.
+- La decisión usa JSON `{"decision":"APPROVED","reason":"Opinión respetuosa"}` o HIDDEN, con motivo obligatorio de hasta 240 caracteres. La escritura requiere JWT y CSRF en la API; formulario y CSRF en la web.
+- La consulta y el contador de comunidad incluyen solamente comentarios aprobados o anteriores no moderados. Ocultar conserva texto y autor; se guarda la última decisión, motivo, administrador y fecha. No es un historial completo de todas las decisiones.
+- La comprobación del rol vigente se realiza también en el servicio. La tabla adicional `comment_moderation` no altera columnas ni borra comentarios anteriores.
+- `mvnw.cmd verify` ejecuta pruebas, informe y mínimo JaCoCo LINE del 60 % por clase ejecutable. Las interfaces sin código no tienen líneas ejecutables. HTML/CSS se verifican funcionalmente; no se atribuye cobertura JaCoCo a esos archivos.
