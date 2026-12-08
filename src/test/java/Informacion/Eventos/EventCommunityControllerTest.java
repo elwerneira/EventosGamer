@@ -22,4 +22,23 @@ class EventCommunityControllerTest {
  assertThat(c.mine(new UsernamePasswordAuthenticationToken("player@test.cl",null),model)).isEqualTo("Comunidad");
  verify(community).mine("player@test.cl"); assertThat(model.get("heading")).isEqualTo("Mis eventos");
 }
+
+@Test void formErrorsDoNotReachTheService() {
+ var community=mock(EventCommunityService.class); var c=new EventCommunityController(community,mock(EventMediaService.class));
+ var auth=new UsernamePasswordAuthenticationToken("player@test.cl",null);
+ var errors=new BeanPropertyBindingResult(new Object(),"form"); errors.reject("invalid");
+ var flash=new org.springframework.web.servlet.mvc.support.RedirectAttributesModelMap();
+ assertThat(c.comment(1,new EventCommunityService.CommentForm(""),errors,auth,flash)).isEqualTo("redirect:/eventos/1/comunidad");
+ assertThat(c.rate(1,new EventCommunityService.RatingForm(9),errors,auth,flash)).isEqualTo("redirect:/eventos/1/comunidad");
+ assertThat(flash.getFlashAttributes()).containsKey("error");
+ verifyNoInteractions(community);
+}
+
+@Test void validRatingReachesTheService() {
+ var community=mock(EventCommunityService.class); var c=new EventCommunityController(community,mock(EventMediaService.class));
+ var form=new EventCommunityService.RatingForm(5);
+ c.rate(1,form,new BeanPropertyBindingResult(form,"form"),new UsernamePasswordAuthenticationToken("player@test.cl",null),
+  new org.springframework.web.servlet.mvc.support.RedirectAttributesModelMap());
+ verify(community).rate(1,"player@test.cl",form);
+}
 }
