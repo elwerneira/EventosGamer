@@ -41,4 +41,16 @@ class EventCommunityControllerTest {
   new org.springframework.web.servlet.mvc.support.RedirectAttributesModelMap());
  verify(community).rate(1,"player@test.cl",form);
 }
+
+@Test void validCommentAndShareReachTheServiceAndConfirm() {
+ var community=mock(EventCommunityService.class); var c=new EventCommunityController(community,mock(EventMediaService.class));
+ var auth=new UsernamePasswordAuthenticationToken("player@test.cl",null); var form=new EventCommunityService.CommentForm("Buen torneo");
+ var commented=new org.springframework.web.servlet.mvc.support.RedirectAttributesModelMap();
+ assertThat(c.comment(1,form,new BeanPropertyBindingResult(form,"form"),auth,commented)).isEqualTo("redirect:/eventos/1/comunidad");
+ var shared=new org.springframework.web.servlet.mvc.support.RedirectAttributesModelMap();
+ assertThat(c.share(1,auth,shared)).isEqualTo("redirect:/eventos/1/comunidad");
+ verify(community).comment(1,"player@test.cl",form); verify(community).share(1,"player@test.cl");
+ assertThat(commented.getFlashAttributes().containsKey("message")).isTrue();
+ assertThat(shared.getFlashAttributes().containsKey("message")).isTrue();
+}
 }
