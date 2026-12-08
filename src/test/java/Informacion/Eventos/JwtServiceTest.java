@@ -22,4 +22,18 @@ class JwtServiceTest {
  assertThat(service.subject(token)).isEqualTo("player@test.cl");
  assertThatThrownBy(()->service.subject("invalid")).isInstanceOf(RuntimeException.class);
 }
+
+@Test void signedTokensWithWrongAlgorithmOrMissingClaimsAreRejected() {
+ var secret=Base64.getEncoder().encodeToString("test-only-greegame-key-of-at-least-48-bytes-long!".getBytes());
+ var service=new JwtService(secret);
+ var key=io.jsonwebtoken.security.Keys.hmacShaKeyFor(Base64.getDecoder().decode(secret));
+ var later=Date.from(Instant.now().plusSeconds(60));
+ var base=io.jsonwebtoken.Jwts.builder().issuer("greegame");
+ for(var token:List.of(
+   base.subject("a@test.cl").expiration(later).signWith(key,io.jsonwebtoken.Jwts.SIG.HS384).compact(),
+   base.expiration(null).signWith(key,io.jsonwebtoken.Jwts.SIG.HS256).compact(),
+   base.subject(null).expiration(later).signWith(key,io.jsonwebtoken.Jwts.SIG.HS256).compact(),
+   base.subject(" ").signWith(key,io.jsonwebtoken.Jwts.SIG.HS256).compact()))
+  assertThatThrownBy(()->service.subject(token)).isInstanceOf(io.jsonwebtoken.JwtException.class).hasMessage("Token inválido.");
+}
 }
