@@ -48,4 +48,4 @@ ProfileForm,ProfileFormTest.java,Unitaria aislada,100.0,1,trimsFieldsAndDefaults
 RegistrationForm,RegistrationFormTest.java,Unitaria aislada,100.0,1,normalizesIdentityWithoutChangingPassword
 SecurityAudit,SecurityAuditTest.java,Unitaria aislada,100.0,1,auditRemovesControlCharactersAndLimitsActorLength
 StoredEvent,StoredEventTest.java,Unitaria aislada,100.0,1,missingDetailsHaveSafeFallbacks
-WebSecurityCongig,WebSecurityCongigTest.java,Unitaria aislada,100.0,1,configuredPasswordEncoderStoresOnlyHashes
+WebSecurityConfig,WebSecurityConfigTest.java,Unitaria aislada,100.0,1,configuredPasswordEncoderStoresOnlyHashes

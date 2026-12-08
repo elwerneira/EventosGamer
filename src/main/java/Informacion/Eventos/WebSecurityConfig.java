@@ -22,12 +22,12 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 
 @Configuration
-public class WebSecurityCongig {
+public class WebSecurityConfig {
     private static final String CSP = "default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self'; "
         + "font-src 'self'; connect-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'";
     private final LoginRateLimitFilter loginLimit;
 
-    public WebSecurityCongig(@Value("${security.login.max-attempts:30}") int maximum) {
+    public WebSecurityConfig(@Value("${security.login.max-attempts:30}") int maximum) {
         loginLimit = new LoginRateLimitFilter(maximum);
     }
 
