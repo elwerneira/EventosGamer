@@ -1,5 +1,26 @@
 # GREEGAME
 
+## Estado actual — Semana 8
+
+`.\mvnw.cmd clean verify` (JDK 27, compilación para Java 17, H2): 144 pruebas sin fallos. Cobertura JaCoCo del código Java:
+
+| Capa | Ramas | Líneas |
+| --- | ---: | ---: |
+| Frontend Java (controladores MVC) | 92,50 % (37/40) | 100 % (127/127) |
+| Backend Java (API, servicios, seguridad, repositorios y entidades) | 94,30 % (215/228) | 99,19 % (490/494) |
+| **Total** | **94,03 % (252/268)** | **99,36 % (617/621)** |
+
+JaCoCo mide código Java, no HTML ni CSS. `verify` falla si alguna clase baja del 90 % de líneas o el proyecto completo baja del 90 % de ramas.
+
+Cambios de la semana: `WebSecurityCongig` pasa a llamarse `WebSecurityConfig`, se elimina un import sin uso en `ApiController`, se unifica la búsqueda de cuentas en `AccountService` y se agregan siete pruebas.
+
+### Límites conocidos
+
+- Quedan 16 ramas y 4 líneas sin cubrir; `ApiController` y `SecurityAudit` tienen 1 de 2 ramas cada una.
+- El workflow de GitHub ejecuta `test`, no `verify`: el mínimo del 90 % se comprueba en el equipo local. Conserva el nombre «Sumativa semana 5».
+- El paquete `Informacion.Eventos` usa mayúsculas, contra la convención de Java.
+- La contraseña por defecto de las cuentas de demostración está en el código (configurable con `EVENTOS_DEMO_PASSWORD`); no debe usarse en producción.
+
 ## Sumativa semana 5
 
 Las publicaciones guardan su autor. Los eventos anteriores sin autor se asocian una sola vez al administrador player1; no se reemplazan cuentas, contraseñas, perfiles ni eventos. Al reiniciar se conservan las propiedades existentes.
