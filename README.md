@@ -1,5 +1,21 @@
 # GREEGAME
 
+## Estado actual — Semana 8
+
+`.\mvnw.cmd clean verify` (JDK 27, compilación para Java 17, H2): 144 pruebas sin fallos. Cobertura JaCoCo del código Java:
+
+| Capa | Ramas | Líneas |
+| --- | ---: | ---: |
+| Controladores web (frontend) | 92,50 % (37/40) | 100 % (127/127) |
+| Controladores API | 50,00 % (1/2) | 96,15 % (50/52) |
+| Servicios | 94,35 % (117/124) | 99,17 % (240/242) |
+| Resto (modelo, formularios, seguridad) | 95,10 % (97/102) | 100 % (200/200) |
+| **Total** | **94,03 % (252/268)** | **99,36 % (617/621)** |
+
+`verify` falla si alguna clase baja del 90 % de líneas o el proyecto completo baja del 90 % de ramas. El workflow de GitHub ejecuta `test`, por lo que no aplica ese mínimo.
+
+Correcciones de la semana: `WebSecurityCongig` pasa a llamarse `WebSecurityConfig`, se elimina un import sin uso en `ApiController`, se unifica la búsqueda de cuentas en `AccountService` y se agregan pruebas de ramas.
+
 ## Sumativa semana 5
 
 Las publicaciones guardan su autor. Los eventos anteriores sin autor se asocian una sola vez al administrador player1; no se reemplazan cuentas, contraseñas, perfiles ni eventos. Al reiniciar se conservan las propiedades existentes.
