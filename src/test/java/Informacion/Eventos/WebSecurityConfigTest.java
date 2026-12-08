@@ -15,9 +15,9 @@ import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.validation.BeanPropertyBindingResult;
 
-class WebSecurityCongigTest {
+class WebSecurityConfigTest {
 @Test void configuredPasswordEncoderStoresOnlyHashes() {
- var config=new WebSecurityCongig(30); var encoder=config.passwordEncoder();
+ var config=new WebSecurityConfig(30); var encoder=config.passwordEncoder();
  var hash=encoder.encode("GamerPassword123");
  assertThat(hash).isNotEqualTo("GamerPassword123"); assertThat(encoder.matches("GamerPassword123",hash)).isTrue();
  assertThat(encoder.matches("wrong",hash)).isFalse();

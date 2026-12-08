@@ -43,16 +43,19 @@ public class AccountService implements UserDetailsService, ApplicationRunner {
         roles.save(new AccountRole(form.email(), AccountRole.Role.USER));
     }
 
-    public ProfileForm profile(String email) {
-        Account account = accounts.findById(email)
+    private Account account(String email) {
+        return accounts.findById(email)
             .orElseThrow(() -> new UsernameNotFoundException("Cuenta no encontrada."));
+    }
+
+    public ProfileForm profile(String email) {
+        Account account = account(email);
         return new ProfileForm(account.displayName, account.games, account.avatar, account.notifications);
     }
 
     @Transactional
     public void updateProfile(String email, ProfileForm form) {
-        Account account = accounts.findById(email)
-            .orElseThrow(() -> new UsernameNotFoundException("Cuenta no encontrada."));
+        Account account = account(email);
         account.displayName = form.displayName();
         account.games = form.games();
         account.avatar = form.avatar();
