@@ -21,7 +21,10 @@ public class HomeController {
         model.addAttribute("events", upcoming.stream()
             .sorted(Comparator.comparing(Event::publishedAt, Comparator.nullsLast(Comparator.reverseOrder())))
             .map(Event::summary).toList());
-        model.addAttribute("featured", upcoming.stream().filter(Event::popular).map(Event::summary).toList());
+        var featured = upcoming.stream().filter(Event::popular).toList();
+        // Si ya pasaron los destacados, se muestran los tres eventos más cercanos para no dejar la sección vacía.
+        if (featured.isEmpty()) featured = upcoming.stream().sorted(Comparator.comparing(Event::startsAt)).limit(3).toList();
+        model.addAttribute("featured", featured.stream().map(Event::summary).toList());
         model.addAttribute("brands", brands.forHome());
         return "Home";
     }
