@@ -1,6 +1,13 @@
 # GREEGAME
 
-## Estado actual — Semana 8
+## Examen final transversal (semana 9)
+
+- Usuarios empresa: se marcan al registrarse y administran sus marcas en `/empresa/marcas`, eligiendo secciones (inicio, explorar y detalle) y eventos donde estarán presentes.
+- La publicación de eventos pide estacionamiento, locomoción colectiva, comidas, alojamiento y expositores (opcionales).
+- API: el login entrega además `refreshToken` (7 días, de un solo uso). `POST /api/auth/refresh` lo rota, `POST /api/auth/logout` lo revoca y reutilizar uno ya usado cierra todas las sesiones de la cuenta. Ambos requieren CSRF. El token de acceso sigue siendo válido hasta 15 minutos después del cierre.
+- La contraseña de las cuentas de demostración ya no está en el código.
+
+## Estado semana 8
 
 `.\mvnw.cmd clean verify` (JDK 27, compilación para Java 17, H2): 144 pruebas sin fallos. Cobertura JaCoCo del código Java:
 
@@ -19,7 +26,7 @@ Cambios de la semana: `WebSecurityCongig` pasa a llamarse `WebSecurityConfig`, s
 - Quedan 16 ramas y 4 líneas sin cubrir; `ApiController` y `SecurityAudit` tienen 1 de 2 ramas cada una.
 - El workflow de GitHub ejecuta `test`, no `verify`: el mínimo del 90 % se comprueba en el equipo local. Conserva el nombre «Sumativa semana 5».
 - El paquete `Informacion.Eventos` usa mayúsculas, contra la convención de Java.
-- La contraseña por defecto de las cuentas de demostración está en el código (configurable con `EVENTOS_DEMO_PASSWORD`); no debe usarse en producción.
+- Sin `EVENTOS_DEMO_PASSWORD`, las cuentas de demostración nuevas reciben una contraseña aleatoria; las existentes conservan la suya.
 
 ## Sumativa semana 5
 
@@ -113,9 +120,9 @@ El script conserva o genera el certificado de laboratorio bajo `data/tls`, confi
 
 | Correo | Contraseña inicial |
 | --- | --- |
-| player1@eventos.test | GamerDemo2026! |
-| player2@eventos.test | GamerDemo2026! |
-| player3@eventos.test | GamerDemo2026! |
+| player1@eventos.test | `EVENTOS_DEMO_PASSWORD` |
+| player2@eventos.test | `EVENTOS_DEMO_PASSWORD` |
+| player3@eventos.test | `EVENTOS_DEMO_PASSWORD` |
 
 Se crean únicamente cuando no existen. El registro permite crear cuentas adicionales con nombre, correo y contraseña. Las cuentas y sus perfiles persisten al reiniciar. Los usuarios de ejemplo se guardan también con BCrypt, no con contraseñas en texto plano en la base.
 
@@ -185,7 +192,7 @@ La API `/api/**` usa autenticación Bearer sin sesión y mantiene CSRF activo me
 Ejemplo en PowerShell, después de iniciar la aplicación:
 
 ```powershell
-$body = @{ email = 'player2@eventos.test'; password = 'GamerDemo2026!' } | ConvertTo-Json
+$body = @{ email = 'player2@eventos.test'; password = $env:EVENTOS_DEMO_PASSWORD } | ConvertTo-Json
 $csrf = Invoke-RestMethod http://127.0.0.1:8080/api/csrf -SessionVariable apiSession
 $login = Invoke-RestMethod http://127.0.0.1:8080/api/auth/login -WebSession $apiSession -Headers @{ $csrf.headerName = $csrf.token } -Method Post -ContentType 'application/json' -Body $body
 Invoke-RestMethod http://127.0.0.1:8080/api/eventos/1 -Headers @{ Authorization = "Bearer $($login.accessToken)" }

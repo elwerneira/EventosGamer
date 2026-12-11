@@ -1,6 +1,7 @@
 package Informacion.Eventos;
 
 import java.util.Locale;
+import java.util.UUID;
 import org.springframework.core.annotation.Order;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.ApplicationArguments;
@@ -22,10 +23,11 @@ public class AccountService implements UserDetailsService, ApplicationRunner {
     private final AccountRoleRepository roles;
 
     public AccountService(AccountRepository accounts, PasswordEncoder encoder, AccountRoleRepository roles,
-            @Value("${EVENTOS_DEMO_PASSWORD:GamerDemo2026!}") String demoPassword) {
+            @Value("${EVENTOS_DEMO_PASSWORD:}") String demoPassword) {
         this.accounts = accounts;
         this.encoder = encoder;
-        this.demoPassword = demoPassword;
+        // Sin la variable, las cuentas de demostración nacen con una contraseña aleatoria que nadie conoce.
+        this.demoPassword = demoPassword.isBlank() ? UUID.randomUUID().toString() : demoPassword;
         this.roles = roles;
     }
 
