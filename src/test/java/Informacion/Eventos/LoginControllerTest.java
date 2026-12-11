@@ -20,7 +20,7 @@ class LoginControllerTest {
  var accounts=mock(AccountService.class); var c=new LoginController(accounts);
  var form=new RegistrationForm("Jugador","user@test.cl","password123");
  var errors=new BeanPropertyBindingResult(form,"form"); errors.rejectValue("email","invalid");
- assertThat(c.register(form,errors)).isEqualTo("Registro"); verifyNoInteractions(accounts);
+ assertThat(c.register(form,errors,false)).isEqualTo("Registro"); verifyNoInteractions(accounts);
  assertThat(c.login()).isEqualTo("Login");
 }
 }

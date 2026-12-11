@@ -13,8 +13,10 @@ import org.springframework.web.server.ResponseStatusException;
 @Controller
 public class EventController {
     private final EventRepository events;
+    private final BrandService brands;
 
-    public EventController(EventRepository events) {
+    public EventController(EventRepository events, BrandService brands) {
+        this.brands = brands;
         this.events = events;
     }
 
@@ -39,6 +41,7 @@ public class EventController {
         model.addAttribute("videoGame", videoGame);
         model.addAttribute("country", country);
         model.addAttribute("modality", modality);
+        model.addAttribute("brands", brands.forSearch());
         return "Eventos";
     }
 
@@ -46,6 +49,8 @@ public class EventController {
     public String detail(@PathVariable long id, Model model) {
         model.addAttribute("event", events.find(id)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND)));
+        model.addAttribute("brands", brands.forDetail());
+        model.addAttribute("presentBrands", brands.presentAt(id));
         return "Detalle";
     }
 }

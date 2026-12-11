@@ -86,6 +86,7 @@ public class WebSecurityConfig {
                 .requestMatchers("/", "/home", "/registro", "/login", "/login.css").permitAll()
                 .requestMatchers(HttpMethod.GET, "/eventos").permitAll()
                 .requestMatchers("/admin/**").hasRole("ADMIN")
+                .requestMatchers("/empresa/**").hasRole("EMPRESA")
                 .anyRequest().authenticated())
             .formLogin(form -> form.loginPage("/login").defaultSuccessUrl("/eventos").permitAll())
             .logout(logout -> logout.logoutSuccessUrl("/login?logout").permitAll())

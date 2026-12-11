@@ -21,7 +21,7 @@ class EventControllerTest {
  when(events.search(null,null,null,null,null,null,null)).thenReturn(List.of());
  when(events.videoGames()).thenReturn(List.of("Minecraft"));
  var model=new ExtendedModelMap();
- assertThat(new EventController(events).list(" ",null," ",null,null,null,null,model)).isEqualTo("Eventos");
+ assertThat(new EventController(events,mock(BrandService.class)).list(" ",null," ",null,null,null,null,model)).isEqualTo("Eventos");
  assertThat(model.get("videoGames")).isEqualTo(List.of("Minecraft")); assertThat(model.get("events")).isEqualTo(List.of());
 }
 }

@@ -12,6 +12,7 @@
             <div><label for="name">Nombre</label><input id="name" th:field="*{name}" autocomplete="name" required maxlength="80" th:attr="aria-invalid=${#fields.hasErrors('name')}"></div>
             <div><label for="email">Correo electrónico</label><input id="email" th:field="*{email}" type="email" autocomplete="username" required maxlength="254" th:attr="aria-invalid=${#fields.hasErrors('email')}"></div>
             <div><label for="password">Contraseña</label><input id="password" name="password" type="password" autocomplete="new-password" required minlength="10" maxlength="64" aria-describedby="password-help" th:attr="aria-invalid=${#fields.hasErrors('password')}"><p id="password-help" class="hint">Entre 10 y 64 caracteres; hasta 72 bytes si usas símbolos o emojis.</p></div>
+            <label><input type="checkbox" name="company" value="true"> Soy una empresa y quiero publicar mis marcas</label>
             <button class="button" type="submit">Crear mi cuenta →</button>
         </form>
         <p class="form-note">¿Ya eres parte? <a th:href="@{/login}">Inicia sesión</a></p>

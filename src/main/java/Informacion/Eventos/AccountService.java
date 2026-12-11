@@ -38,9 +38,12 @@ public class AccountService implements UserDetailsService, ApplicationRunner {
     }
 
     @Transactional
-    public void register(RegistrationForm form) {
+    public void register(RegistrationForm form) { register(form, AccountRole.Role.USER); }
+
+    @Transactional
+    public void register(RegistrationForm form, AccountRole.Role role) {
         accounts.saveAndFlush(new Account(form, encoder.encode(form.password())));
-        roles.save(new AccountRole(form.email(), AccountRole.Role.USER));
+        roles.save(new AccountRole(form.email(), role));
     }
 
     private Account account(String email) {

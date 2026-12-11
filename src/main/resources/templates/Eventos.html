@@ -12,9 +12,10 @@
         <div><label for="country">País</label><select id="country" name="country"><option value="">Todos los países</option><option th:each="item : ${countries}" th:value="${item}" th:text="${item}" th:selected="${item == country}"></option></select></div>
         <div><label for="date">Fecha</label><input id="date" name="date" type="date" th:value="${date}"></div>
         <div><label for="location">Ciudad</label><select id="location" name="location"><option value="">Todas las ciudades</option><option th:each="item : ${locations}" th:value="${item}" th:text="${item}" th:selected="${item == location}"></option></select></div>
-        <div><label for="modality">Modalidad</label><select id="modality" name="modality"><option value="">Todas las modalidades</option><option value="Presencial" th:selected="${modality == 'Presencial'}">Presencial</option><option value="Online" th:selected="${modality == 'Online'}">Online</option></select></div>
+        <div><label for="modality">Modalidad</label><select id="modality" name="modality"><option value="">Todas las modalidades</option><option value="Presencial" th:selected="${modality == 'Presencial'}">Presencial</option><option value="Online" th:selected="${modality == 'Online'}">Online</option><option value="Híbrido" th:selected="${modality == 'Híbrido'}">Híbrido</option></select></div>
         <button class="button" type="submit">Buscar ↗</button><a th:href="@{/eventos}">Limpiar filtros</a>
     </form>
+    <section th:replace="~{fragments :: brands(${brands}, 'Publicidad')}"></section>
     <p class="result-count" role="status" th:text="${#lists.size(events)} + ' evento(s) encontrado(s)'"></p>
     <p class="hint">Explora los resúmenes libremente. Inicia sesión para ver los detalles y fotografías.</p>
     <div class="cards"><th:block th:each="event : ${events}"><article th:replace="~{fragments :: card(${event})}"></article></th:block></div>

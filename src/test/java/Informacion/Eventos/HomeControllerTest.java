@@ -18,7 +18,7 @@ import org.springframework.validation.BeanPropertyBindingResult;
 class HomeControllerTest {
 @Test void homePopulatesEmptyListsAndUsesTheHomeView() {
  var events=mock(EventRepository.class); when(events.search(null,null,null)).thenReturn(List.of());
- var model=new ExtendedModelMap(); assertThat(new HomeController(events).home(model)).isEqualTo("Home");
+ var model=new ExtendedModelMap(); assertThat(new HomeController(events,mock(BrandService.class)).home(model)).isEqualTo("Home");
  assertThat(model.get("events")).isEqualTo(List.of()); assertThat(model.get("featured")).isEqualTo(List.of());
 }
 }

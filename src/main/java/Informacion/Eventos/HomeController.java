@@ -8,8 +8,10 @@ import java.util.Comparator;
 @Controller
 public class HomeController {
     private final EventRepository events;
+    private final BrandService brands;
 
-    public HomeController(EventRepository events) {
+    public HomeController(EventRepository events, BrandService brands) {
+        this.brands = brands;
         this.events = events;
     }
 
@@ -20,6 +22,7 @@ public class HomeController {
             .sorted(Comparator.comparing(Event::publishedAt, Comparator.nullsLast(Comparator.reverseOrder())))
             .map(Event::summary).toList());
         model.addAttribute("featured", upcoming.stream().filter(Event::popular).map(Event::summary).toList());
+        model.addAttribute("brands", brands.forHome());
         return "Home";
     }
 }

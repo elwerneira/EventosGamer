@@ -5,7 +5,7 @@ import jakarta.persistence.*;
 @Entity
 @Table(name = "account_roles")
 public class AccountRole {
-    enum Role { USER, ADMIN }
+    enum Role { USER, ADMIN, EMPRESA }
     @Id @Column(length = 254)
     String email;
     @Enumerated(EnumType.STRING) @Column(nullable = false, length = 10)

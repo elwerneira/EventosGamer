@@ -17,6 +17,7 @@
         <a sec:authorize="isAuthenticated()" th:href="@{/mis-eventos}">Mis eventos</a>
         <a sec:authorize="isAuthenticated()" th:href="@{/comunidad}">Comunidad</a>
         <a sec:authorize="isAuthenticated()" th:href="@{/perfil}">Mi perfil</a>
+        <a sec:authorize="hasRole('EMPRESA')" th:href="@{/empresa/marcas}">Mis marcas</a>
         <a sec:authorize="hasRole('ADMIN')" th:href="@{/admin/usuarios}">Administrar usuarios</a>
         <a sec:authorize="hasRole('ADMIN')" th:href="@{/admin/comentarios}">Moderar comentarios</a>
         <a sec:authorize="!isAuthenticated()" th:href="@{/login}">Ingresar</a>
@@ -30,6 +31,10 @@
     <span>GREEGAME <span aria-hidden="true">/</span> Encuentra a tu comunidad.</span>
     <span>Proyecto académico · Eventos y marcas de demostración.</span>
 </footer>
+<section th:fragment="brands(list, title)" th:if="${list != null and !list.isEmpty()}" class="section partners">
+    <p class="eyebrow" th:text="${title}"></p>
+    <div class="partner-grid"><div th:each="brand : ${list}"><strong th:text="${brand.name}"></strong><p th:text="${brand.message}"></p><a th:if="${!brand.url.isEmpty()}" class="text-link" th:href="${brand.url}" rel="noopener noreferrer sponsored">Visitar ↗</a></div></div>
+</section>
 <article th:fragment="card(event)" class="event-card">
     <div class="card-art" th:classappend="${event.category == 'Indie' ? 'indie' : (event.category == 'Retro' ? 'retro' : '')}" aria-hidden="true">
         <span class="art-cross">+</span><span class="art-number" th:text="'0' + ${event.id}">01</span>

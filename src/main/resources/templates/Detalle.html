@@ -25,6 +25,8 @@
         </figure></div>
         <p th:if="${#lists.isEmpty(event.photos)}" class="muted">La organización aún no ha publicado fotografías.</p>
     </section>
+    <section th:replace="~{fragments :: brands(${presentBrands}, 'Marcas presentes en este evento')}"></section>
+    <section th:replace="~{fragments :: brands(${brands}, 'Publicidad')}"></section>
 </main>
 <footer th:replace="~{fragments :: footer}"></footer>
 </body>
