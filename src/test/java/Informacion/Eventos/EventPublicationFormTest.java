@@ -17,9 +17,9 @@ import org.springframework.validation.BeanPropertyBindingResult;
 
 class EventPublicationFormTest {
 @Test void onlineEventsRequireALinkAndSupportedDate() {
- var online=new EventPublicationForm("A","B","C",LocalDateTime.of(2038,1,1,0,0),"D","E","F","Online","G","H","","I","J");
+ var online=new EventPublicationForm("A","B","C",LocalDateTime.of(2038,1,1,0,0),"D","E","F","Online","G","H","","I","J",null,null,null,null,null);
  assertThat(online.isSupportedDate()).isFalse(); assertThat(online.isOnlineAccessValid()).isFalse();
- var presencial=new EventPublicationForm("A","B","C",null,"D","E","F","Presencial","G","H",null,"I","J");
+ var presencial=new EventPublicationForm("A","B","C",null,"D","E","F","Presencial","G","H",null,"I","J",null,null,null,null,null);
  assertThat(presencial.isSupportedDate()).isTrue(); assertThat(presencial.isOnlineAccessValid()).isTrue();
 }
 }

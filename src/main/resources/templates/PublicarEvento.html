@@ -22,6 +22,13 @@
             <div><label for="description">Descripción</label><textarea id="description" th:field="*{description}" required maxlength="1500" rows="4"></textarea></div>
             <div><label for="requirements">Requisitos de participación</label><textarea id="requirements" th:field="*{requirements}" required maxlength="1000" rows="3"></textarea></div>
             <div><label for="registrationInfo">Inscripción</label><textarea id="registrationInfo" th:field="*{registrationInfo}" required maxlength="1000" rows="3"></textarea></div>
+            <fieldset class="stack"><legend>Servicios y expositores (opcional)</legend>
+                <div><label for="parking">Estacionamiento</label><input id="parking" th:field="*{parking}" maxlength="200"></div>
+                <div><label for="transport">Locomoción colectiva</label><input id="transport" th:field="*{transport}" maxlength="200"></div>
+                <div><label for="food">Servicio de comidas</label><input id="food" th:field="*{food}" maxlength="200"></div>
+                <div><label for="accommodation">Alojamiento</label><input id="accommodation" th:field="*{accommodation}" maxlength="200"></div>
+                <div><label for="exhibitors">Principales expositores</label><textarea id="exhibitors" th:field="*{exhibitors}" maxlength="300" rows="2"></textarea></div>
+            </fieldset>
             <button class="button" type="submit">Publicar evento →</button>
         </form>
     </section>

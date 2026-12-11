@@ -91,11 +91,12 @@ class EventPublicationTests {
                 .param("country", "Chile").param("modality", "Presencial")
                 .param("address", "Dirección de ejemplo").param("organizers", "Organización")
                 .param("accessUrl", "").param("requirements", "Consultar")
-                .param("registrationInfo", "Consultar"))
+                .param("registrationInfo", "Consultar").param("parking", "Estacionamiento gratis")
+                .param("exhibitors", "Expositor de prueba"))
             .andExpect(status().is3xxRedirection()).andReturn().getResponse();
         String html = mvc.perform(get(response.getRedirectedUrl()).with(user("player2@eventos.test")))
             .andExpect(status().isOk()).andReturn().getResponse().getContentAsString();
-        assertThat(html).contains("&lt;script&gt;").doesNotContain("<script>alert(1)</script>");
+        assertThat(html).contains("&lt;script&gt;", "Estacionamiento gratis", "Expositor de prueba").doesNotContain("<script>alert(1)</script>");
     }
 
     @Test void invalidWebFormShowsErrorsWithoutCreatingAnEvent() throws Exception {
