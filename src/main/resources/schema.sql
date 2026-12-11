@@ -135,3 +135,11 @@ CREATE TABLE IF NOT EXISTS brand_events (
     FOREIGN KEY (brand_id) REFERENCES brands(id),
     FOREIGN KEY (event_id) REFERENCES events(id)
 );
+
+CREATE TABLE IF NOT EXISTS refresh_tokens (
+    token_hash VARCHAR(64) PRIMARY KEY,
+    email VARCHAR(254) NOT NULL,
+    expires_at TIMESTAMP NOT NULL,
+    used BOOLEAN NOT NULL,
+    FOREIGN KEY (email) REFERENCES accounts(email)
+);
