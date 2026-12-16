@@ -22,10 +22,10 @@
 <p th:text="'Estado: ' + ${comment.status}"></p>
 <p th:if="${comment.reviewedAt != null}" th:text="'Última revisión: ' + ${comment.reviewedBy} + ' · ' + ${comment.reason}"></p>
 <form th:action="@{/admin/comentarios/{id}(id=${comment.id})}" method="post" class="stack">
-<label th:for="'decision-' + ${comment.id}">Decisión</label>
-<select th:id="'decision-' + ${comment.id}" name="decision" required><option value="">Selecciona</option><option value="APPROVED">Aprobar publicación</option><option value="HIDDEN">Ocultar publicación</option></select>
-<label th:for="'reason-' + ${comment.id}">Motivo de la decisión</label>
-<input th:id="'reason-' + ${comment.id}" name="reason" required maxlength="240">
+<label for="decision" th:for="'decision-' + ${comment.id}">Decisión</label>
+<select id="decision" th:id="'decision-' + ${comment.id}" name="decision" required><option value="">Selecciona</option><option value="APPROVED">Aprobar publicación</option><option value="HIDDEN">Ocultar publicación</option></select>
+<label for="reason" th:for="'reason-' + ${comment.id}">Motivo de la decisión</label>
+<input id="reason" th:id="'reason-' + ${comment.id}" name="reason" required maxlength="240">
 <button type="submit" class="button">Guardar revisión</button></form>
 </article>
 <nav class="actions" aria-label="Páginas de comentarios"><a th:if="${page > 0}" th:href="@{/admin/comentarios(status=${status},page=${page - 1})}">Anterior</a><a th:if="${#lists.size(comments) == 20}" th:href="@{/admin/comentarios(status=${status},page=${page + 1})}">Siguiente</a></nav>

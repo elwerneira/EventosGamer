@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Mis marcas')}"><title>Mis marcas · GREEGAME</title></head>
+<body>
+<header th:replace="~{fragments :: nav}"></header>
+<main id="contenido" class="form-page">
+    <section class="form-intro">
+        <p class="eyebrow">Cuenta empresa</p><h1>Tus marcas<span class="accent">.</span></h1>
+        <p>Elige qué publicar, en qué secciones del sitio y en qué eventos estarás presente.</p>
+        <p th:if="${param.saved}" class="message" role="status">Marca guardada.</p>
+        <p th:if="${param.deleted}" class="message" role="status">Marca eliminada.</p>
+        <p th:if="${#lists.isEmpty(brands)}" class="muted">Aún no tienes marcas publicadas.</p>
+        <div th:each="brand : ${brands}" class="panel">
+            <h3 th:text="${brand.name}"></h3><p th:text="${brand.message}"></p>
+            <a class="text-link" th:href="@{/empresa/marcas/{id}(id=${brand.id})}">Editar</a>
+            <form th:action="@{/empresa/marcas/{id}/eliminar(id=${brand.id})}" method="post"><button type="submit" class="button outline small">Eliminar</button></form>
+        </div>
+    </section>
+    <section class="panel" aria-labelledby="brand-title">
+        <h2 id="brand-title" th:text="${editing == null ? 'Nueva marca' : 'Editar marca'}">Nueva marca</h2>
+        <form th:action="${editing == null} ? @{/empresa/marcas} : @{/empresa/marcas/{id}(id=${editing})}" th:object="${form}" method="post" class="stack">
+            <div th:if="${#fields.hasAnyErrors()}" class="message error" role="alert"><ul><li th:each="error : ${#fields.allErrors()}" th:text="${error}"></li></ul></div>
+            <div><label for="name">Nombre de la marca</label><input id="name" th:field="*{name}" required maxlength="80"></div>
+            <div><label for="message">Mensaje publicitario</label><input id="message" th:field="*{message}" required maxlength="160"></div>
+            <div><label for="url">Enlace (opcional)</label><input id="url" th:field="*{url}" type="url" maxlength="300"></div>
+            <fieldset class="stack"><legend>Secciones donde aparece</legend>
+                <label><input type="checkbox" th:field="*{showHome}"> Inicio</label>
+                <label><input type="checkbox" th:field="*{showSearch}"> Explorar eventos</label>
+                <label><input type="checkbox" th:field="*{showDetail}"> Detalle de evento</label>
+            </fieldset>
+            <fieldset class="stack"><legend>Eventos en los que estará presente</legend>
+                <label th:each="event : ${events}"><input type="checkbox" th:field="*{eventIds}" th:value="${event.id}"> <span th:text="${event.title}"></span></label>
+                <p th:if="${#lists.isEmpty(events)}" class="muted">No hay próximos eventos.</p>
+            </fieldset>
+            <button class="button" type="submit">Guardar marca</button>
+            <a th:if="${editing != null}" th:href="@{/empresa/marcas}">Cancelar</a>
+        </form>
+    </section>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

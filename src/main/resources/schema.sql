@@ -115,3 +115,31 @@ CREATE TABLE IF NOT EXISTS comment_moderation (
     FOREIGN KEY (comment_id) REFERENCES event_comments(id),
     FOREIGN KEY (reviewed_by) REFERENCES accounts(email)
 );
+
+CREATE TABLE IF NOT EXISTS brands (
+    id VARCHAR(36) PRIMARY KEY,
+    owner_email VARCHAR(254) NOT NULL,
+    name VARCHAR(80) NOT NULL,
+    message VARCHAR(160) NOT NULL,
+    url VARCHAR(300) NOT NULL,
+    show_home BOOLEAN NOT NULL,
+    show_search BOOLEAN NOT NULL,
+    show_detail BOOLEAN NOT NULL,
+    FOREIGN KEY (owner_email) REFERENCES accounts(email)
+);
+
+CREATE TABLE IF NOT EXISTS brand_events (
+    brand_id VARCHAR(36) NOT NULL,
+    event_id BIGINT NOT NULL,
+    PRIMARY KEY (brand_id, event_id),
+    FOREIGN KEY (brand_id) REFERENCES brands(id),
+    FOREIGN KEY (event_id) REFERENCES events(id)
+);
+
+CREATE TABLE IF NOT EXISTS refresh_tokens (
+    token_hash VARCHAR(64) PRIMARY KEY,
+    email VARCHAR(254) NOT NULL,
+    expires_at TIMESTAMP NOT NULL,
+    used BOOLEAN NOT NULL,
+    FOREIGN KEY (email) REFERENCES accounts(email)
+);

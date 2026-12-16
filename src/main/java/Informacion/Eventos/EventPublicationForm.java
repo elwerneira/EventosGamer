@@ -17,7 +17,12 @@ public record EventPublicationForm(
         @NotBlank @Size(max = 200) String organizers,
         @Size(max = 300) @Pattern(regexp = "(?:https?://[^\\s<>\"']+)?") String accessUrl,
         @NotBlank @Size(max = 1000) String requirements,
-        @NotBlank @Size(max = 1000) String registrationInfo) {
+        @NotBlank @Size(max = 1000) String registrationInfo,
+        @Size(max = 200) String parking,
+        @Size(max = 200) String transport,
+        @Size(max = 200) String food,
+        @Size(max = 200) String accommodation,
+        @Size(max = 300) String exhibitors) {
     @AssertTrue(message = "La fecha debe estar dentro del año 2037 o anterior.")
     public boolean isSupportedDate() { return startsAt == null || startsAt.getYear() <= 2037; }
 

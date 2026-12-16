@@ -31,7 +31,8 @@
         </a>
         <p th:if="${#lists.isEmpty(events)}" class="empty">Aún no hay próximos eventos. Vuelve pronto.</p>
     </section>
-    <section class="section partners" aria-labelledby="marcas">
+    <section th:replace="~{fragments :: brands(${brands}, 'Marcas asociadas · Publicidad')}"></section>
+    <section class="section partners" aria-labelledby="marcas" th:if="${brands == null or brands.isEmpty()}">
         <p class="eyebrow" id="marcas">Espacio de marcas asociadas · Publicidad de demostración</p>
         <div class="partner-grid"><div><strong>VECTOR<span>®</span></strong><p>Equípate para tu próxima partida.</p></div><div><strong>RESPAWN<span>+</span></strong><p>Energía para seguir conectando.</p></div><div><strong>PIXEL LAB<span>_</span></strong><p>Ideas que se convierten en mundos.</p></div></div>
     </section>

@@ -19,7 +19,7 @@ public class EventPublicationController {
 
     @GetMapping("/eventos/publicar")
     String form(Model model) {
-        model.addAttribute("form", new EventPublicationForm("", "", "", null, "", "", "", "Presencial", "", "", "", "", ""));
+        model.addAttribute("form", new EventPublicationForm("", "", "", null, "", "", "", "Presencial", "", "", "", "", "", "", "", "", "", ""));
         return "PublicarEvento";
     }
 

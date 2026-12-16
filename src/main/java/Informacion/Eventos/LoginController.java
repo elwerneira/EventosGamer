@@ -11,6 +11,7 @@ import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.server.ResponseStatusException;
 
 @Controller
@@ -33,13 +34,15 @@ public class LoginController {
     }
 
     @PostMapping("/registro")
-    public String register(@Valid @ModelAttribute("form") RegistrationForm form, BindingResult errors) {
+    public String register(@Valid @ModelAttribute("form") RegistrationForm form, BindingResult errors,
+            @RequestParam(defaultValue = "false") boolean company) {
         if (form.password() != null && form.password().getBytes(StandardCharsets.UTF_8).length > 72) {
             errors.rejectValue("password", "length", "La contraseña supera el límite de 72 bytes de BCrypt.");
         }
         if (!errors.hasErrors()) {
             try {
-                accounts.register(form);
+                // El formulario solo elige entre USER y EMPRESA; nunca ADMIN.
+                accounts.register(form, company ? AccountRole.Role.EMPRESA : AccountRole.Role.USER);
                 return "redirect:/login?registered";
             } catch (DataIntegrityViolationException exception) {
                 errors.rejectValue("email", "duplicate", "No se pudo registrar ese correo. Usa otro o inicia sesión.");

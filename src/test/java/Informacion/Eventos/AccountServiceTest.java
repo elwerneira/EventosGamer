@@ -25,4 +25,11 @@ class AccountServiceTest {
  assertThat(service.loadUserByUsername(" PLAYER@TEST.CL ").getAuthorities()).extracting("authority").containsExactly("ROLE_ADMIN");
  assertThatThrownBy(()->service.loadUserByUsername("missing@test.cl")).isInstanceOf(org.springframework.security.core.userdetails.UsernameNotFoundException.class);
 }
+@Test void withoutConfiguredPasswordDemoAccountsGetAnUnknownOne() {
+ var db=mock(AccountRepository.class); var encoder=mock(org.springframework.security.crypto.password.PasswordEncoder.class);
+ when(encoder.encode(any())).thenReturn("hash");
+ new AccountService(db,encoder,mock(AccountRoleRepository.class),"").run(null);
+ var used=org.mockito.ArgumentCaptor.forClass(CharSequence.class); verify(encoder,times(3)).encode(used.capture());
+ assertThat(used.getValue().toString()).hasSize(36);
+}
 }

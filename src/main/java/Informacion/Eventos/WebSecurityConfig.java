@@ -55,7 +55,7 @@ public class WebSecurityConfig {
             .requestCache(cache -> cache.disable())
             .authorizeHttpRequests(requests -> requests
                 .requestMatchers(HttpMethod.GET, "/api/csrf").permitAll()
-                .requestMatchers(HttpMethod.POST, "/api/auth/login").permitAll()
+                .requestMatchers(HttpMethod.POST, "/api/auth/login", "/api/auth/refresh", "/api/auth/logout").permitAll()
                 .requestMatchers(HttpMethod.GET, "/api/eventos").permitAll()
                 .requestMatchers("/api/admin/**").hasRole("ADMIN")
                 .anyRequest().authenticated())
@@ -86,6 +86,7 @@ public class WebSecurityConfig {
                 .requestMatchers("/", "/home", "/registro", "/login", "/login.css").permitAll()
                 .requestMatchers(HttpMethod.GET, "/eventos").permitAll()
                 .requestMatchers("/admin/**").hasRole("ADMIN")
+                .requestMatchers("/empresa/**").hasRole("EMPRESA")
                 .anyRequest().authenticated())
             .formLogin(form -> form.loginPage("/login").defaultSuccessUrl("/eventos").permitAll())
             .logout(logout -> logout.logoutSuccessUrl("/login?logout").permitAll())
